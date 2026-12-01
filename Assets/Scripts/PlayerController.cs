@@ -3,6 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    Vector2 playerInput = new Vector2();
+    public float speed;
+    public Rigidbody2D player;
     public enum FacingDirection
     {
         left, right
@@ -16,7 +19,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         
-        Vector2 playerInput = new Vector2();
+        
 
         // The input from the player needs to be determined and
         // then passed in the to the MovementUpdate which should
@@ -27,12 +30,26 @@ public class PlayerController : MonoBehaviour
 
     private void MovementUpdate(Vector2 playerInput)
     {
+        Vector2 force = new Vector2 (playerInput.x * speed * Time.fixedDeltaTime, 0);
+        player.linearVelocityX += force.x;
+    }
 
+    public void onMove(InputAction.CallbackContext context)
+    {
+        playerInput = context.ReadValue<Vector2>();
     }
 
     public bool IsWalking()
     {
-        return false;
+        if (playerInput.x > 0 || playerInput.x < 0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+            
     }
     public bool IsGrounded()
     {
