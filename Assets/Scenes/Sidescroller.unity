@@ -443,6 +443,11 @@ MonoBehaviour:
   m_DefaultActionMap: Platformer
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!95 &775853193 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6651097673378592858, guid: c0063abd85bf41b4faef95c439286949, type: 3}
+  m_PrefabInstance: {fileID: 380324919920706557}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &775853194 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7428298229329625348, guid: c0063abd85bf41b4faef95c439286949, type: 3}
@@ -454,6 +459,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86a1ce42ea3e3dd44868493ae73ec06d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &775853196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 775853186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffdd411a646bfb140b4df4f5fc97b74f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerVisuals
+  animator: {fileID: 775853193}
+  bodyRenderer: {fileID: 1589245387}
+  playerController: {fileID: 775853194}
 --- !u!1 &1054579204
 GameObject:
   m_ObjectHideFlags: 0
@@ -1806,6 +1826,11 @@ Transform:
   - {fileID: 2077868378}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1589245387 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 5039154979653423721, guid: c0063abd85bf41b4faef95c439286949, type: 3}
+  m_PrefabInstance: {fileID: 380324919920706557}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2077868377
 GameObject:
   m_ObjectHideFlags: 0
@@ -4453,6 +4478,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6651097673378592858, guid: c0063abd85bf41b4faef95c439286949, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f7cba860b09990a488f1d469dcca2c71, type: 2}
     - target: {fileID: 7428298229329625348, guid: c0063abd85bf41b4faef95c439286949, type: 3}
       propertyPath: speed
       value: 2
@@ -4478,6 +4507,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8927549095852432977, guid: c0063abd85bf41b4faef95c439286949, type: 3}
       insertIndex: -1
       addedObject: {fileID: 775853192}
+    - targetCorrespondingSourceObject: {fileID: 8927549095852432977, guid: c0063abd85bf41b4faef95c439286949, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 775853196}
   m_SourcePrefab: {fileID: 100100000, guid: c0063abd85bf41b4faef95c439286949, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

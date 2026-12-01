@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
     public Rigidbody2D player;
     public enum FacingDirection
     {
-        left, right
+        left, right, idle
     }
 
     void Start()
@@ -58,6 +58,17 @@ public class PlayerController : MonoBehaviour
 
     public FacingDirection GetFacingDirection()
     {
-        return FacingDirection.left;
+        if (playerInput.x > 0)
+        {
+            return FacingDirection.right;
+        }
+        else if (playerInput.x < 0)
+        {
+            return FacingDirection.left;
+        }
+        else
+        {
+            return FacingDirection.idle;
+        }
     }
 }
