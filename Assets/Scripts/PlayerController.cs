@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
     Vector2 playerInput = new Vector2();
     public float speed;
     public Rigidbody2D player;
+    public LayerMask Ground;
     public enum FacingDirection
     {
         left, right, idle
@@ -18,14 +19,15 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        
-        
-
         // The input from the player needs to be determined and
         // then passed in the to the MovementUpdate which should
         // manage the actual movement of the character.
 
         MovementUpdate(playerInput);
+        if (IsGrounded() == true)
+        {
+            Debug.Log("Grounded");
+        }
     }
 
     private void MovementUpdate(Vector2 playerInput)
@@ -53,7 +55,7 @@ public class PlayerController : MonoBehaviour
     }
     public bool IsGrounded()
     {
-        return false;
+        return player.Cast(Vector2.down, new RaycastHit2D[1], 0.1f) > 0;
     }
 
     public FacingDirection GetFacingDirection()
