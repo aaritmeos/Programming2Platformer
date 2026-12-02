@@ -4481,7 +4481,7 @@ PrefabInstance:
     - target: {fileID: 6651097673378592858, guid: c0063abd85bf41b4faef95c439286949, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: f7cba860b09990a488f1d469dcca2c71, type: 2}
+      objectReference: {fileID: 9100000, guid: 7b3082dd195ff834f9abfa5c9be551a8, type: 2}
     - target: {fileID: 7428298229329625348, guid: c0063abd85bf41b4faef95c439286949, type: 3}
       propertyPath: speed
       value: 2

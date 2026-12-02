@@ -6,7 +6,6 @@ public class PlayerController : MonoBehaviour
     Vector2 playerInput = new Vector2();
     public float speed;
     public Rigidbody2D player;
-    public LayerMask Ground;
     public enum FacingDirection
     {
         left, right, idle
