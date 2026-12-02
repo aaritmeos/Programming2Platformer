@@ -31,24 +31,24 @@ public class PlayerController : MonoBehaviour
 
     private void MovementUpdate(Vector2 playerInput)
     {
-        Vector2 force = new Vector2 (playerInput.x * speed * Time.fixedDeltaTime, 0);
-        player.linearVelocityX += force.x;
+        Vector2 force = new Vector2 (playerInput.x * speed * Time.fixedDeltaTime, 0);//make force take player's input and multiply by speed and time
+        player.linearVelocityX += force.x;//apply the x value of force constantly to the player's rigidbody
     }
 
-    public void onMove(InputAction.CallbackContext context)
+    public void onMove(InputAction.CallbackContext context) //read the player's input
     {
-        playerInput = context.ReadValue<Vector2>();
+        playerInput = context.ReadValue<Vector2>(); //make the input into a Vector2 and assign it to playerInput
     }
 
     public bool IsWalking()
     {
-        if (playerInput.x > 0 || playerInput.x < 0)
+        if (playerInput.x > 0 || playerInput.x < 0) //if playerInput is anything else than 0
         {
-            return true;
+            return true; //IsWalking is true
         }
         else
         {
-            return false;
+            return false; //in any other case, it's false
         }
             
     }
@@ -59,17 +59,17 @@ public class PlayerController : MonoBehaviour
 
     public FacingDirection GetFacingDirection()
     {
-        if (playerInput.x > 0)
+        if (playerInput.x > 0) //if playerInput is more than 0
         {
-            return FacingDirection.right;
+            return FacingDirection.right; //player is facing right
         }
-        else if (playerInput.x < 0)
+        else if (playerInput.x < 0) //if playerInput is less than 0
         {
-            return FacingDirection.left;
+            return FacingDirection.left; //player is facing left
         }
         else
         {
-            return FacingDirection.idle;
+            return FacingDirection.idle; //player is not moving in any other case
         }
     }
 }
