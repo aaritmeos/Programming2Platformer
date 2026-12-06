@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    #region HorizontalMovement
     Vector2 playerInput = new Vector2();
     public float speed;
     public Rigidbody2D player;
@@ -10,10 +11,27 @@ public class PlayerController : MonoBehaviour
     {
         left, right, idle
     }
+    #endregion
+
+    #region Vertical
+    public float maxHeight = 3f;
+    public float maxTime = 0.5f;
+
+    private float gravity;
+    private float jumpSpeed;
+
+    private bool isJumping = false;
+    private Keyboard keyboard;
+    #endregion
 
     void Start()
     {
-        
+        player.gravityScale = 0;
+
+        gravity = -2 * maxHeight / Mathf.Pow(maxTime, 2);
+        jumpSpeed = 2 * maxHeight / maxTime;
+
+        keyboard = Keyboard.current;
     }
 
     void Update()
@@ -27,12 +45,36 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("Grounded");
         }
+
+        if (keyboard.spaceKey.wasPressedThisFrame && IsGrounded() == true)
+        {
+            isJumping = true;
+        }
     }
 
     private void MovementUpdate(Vector2 playerInput)
     {
         Vector2 force = new Vector2 (playerInput.x * speed * Time.fixedDeltaTime, 0);//make force take player's input and multiply by speed and time
         player.linearVelocityX += force.x;//apply the x value of force constantly to the player's rigidbody
+        player.linearVelocityX = Mathf.Clamp(player.linearVelocityX, -speed, speed);
+    }
+
+    private void FixedUpdate()
+    {
+        if (!IsGrounded())
+        {
+            player.linearVelocityY += gravity * Time.fixedDeltaTime;
+        }
+        else
+        {
+            player.linearVelocityY = 0;
+        }
+
+        if (isJumping)
+        {
+            isJumping = false;
+            player.linearVelocityY = jumpSpeed;
+        }
     }
 
     public void onMove(InputAction.CallbackContext context) //read the player's input

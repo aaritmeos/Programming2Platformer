@@ -4484,7 +4484,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 7b3082dd195ff834f9abfa5c9be551a8, type: 2}
     - target: {fileID: 7428298229329625348, guid: c0063abd85bf41b4faef95c439286949, type: 3}
       propertyPath: speed
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7428298229329625348, guid: c0063abd85bf41b4faef95c439286949, type: 3}
       propertyPath: player
