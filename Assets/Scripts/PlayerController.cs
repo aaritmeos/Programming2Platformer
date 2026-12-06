@@ -57,6 +57,10 @@ public class PlayerController : MonoBehaviour
         Vector2 force = new Vector2 (playerInput.x * speed * Time.fixedDeltaTime, 0);//make force take player's input and multiply by speed and time
         player.linearVelocityX += force.x;//apply the x value of force constantly to the player's rigidbody
         player.linearVelocityX = Mathf.Clamp(player.linearVelocityX, -speed, speed);
+        if (playerInput.x == 0)
+        {
+            player.linearVelocityX = 0;
+        }
     }
 
     private void FixedUpdate()
