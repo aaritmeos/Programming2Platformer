@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
 
     private float gravity;
     private float jumpSpeed;
+    private float terminalSpeed;
 
     private bool isJumping = false;
     private Keyboard keyboard;
@@ -30,6 +31,7 @@ public class PlayerController : MonoBehaviour
 
         gravity = -2 * maxHeight / Mathf.Pow(maxTime, 2);
         jumpSpeed = 2 * maxHeight / maxTime;
+        terminalSpeed = -2 * jumpSpeed;
 
         keyboard = Keyboard.current;
     }
@@ -68,6 +70,7 @@ public class PlayerController : MonoBehaviour
         if (!IsGrounded())
         {
             player.linearVelocityY += gravity * Time.fixedDeltaTime;
+            player.linearVelocityY = Mathf.Clamp(player.linearVelocityY, terminalSpeed, player.linearVelocityY);
         }
         else
         {
