@@ -16,10 +16,12 @@ public class PlayerController : MonoBehaviour
     #region Vertical
     public float maxHeight = 3f;
     public float maxTime = 0.5f;
+    public float coyoteTime = 3f;
 
     private float gravity;
     private float jumpSpeed;
     private float terminalSpeed;
+    private float timeSinceGround = 0f;
 
     private bool isJumping = false;
     private Keyboard keyboard;
@@ -51,6 +53,19 @@ public class PlayerController : MonoBehaviour
         if (keyboard.spaceKey.wasPressedThisFrame && IsGrounded() == true)
         {
             isJumping = true;
+        }
+
+        if (!IsGrounded())
+        {
+            timeSinceGround += Time.deltaTime;
+            if (timeSinceGround < coyoteTime && keyboard.spaceKey.wasPressedThisFrame)
+            {
+                isJumping = true;
+            }
+        }
+        else if (IsGrounded() == true)
+        {
+            timeSinceGround = 0f;
         }
     }
 
